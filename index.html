@@ -128,9 +128,19 @@
       <div class="overlay"><h2>Music</h2></div>
     </div>
 
-    <div class="nostalgia-card" onclick="openNostalgia('comic')">
+    <div class="nostalgia-card" onclick="openNostalgia('constellation')">
       <img src="assets/images/nostalgia/comic.jpg">
-      <div class="overlay"><h2>Digital Comic</h2></div>
+      <div class="overlay"><h2> Stars ✨</h2></div>
+    </div>
+
+    <div class="nostalgia-card" onclick="openNostalgia('corkboard')">
+      <img src="assets/images/nostalgia/carousel.jpg">
+      <div class="overlay"><h2>Evidence Board </h2></div>
+    </div>
+
+    <div class="nostalgia-card" onclick="openNostalgia('friendshipos')">
+      <img src="assets/images/nostalgia/music.jpg">
+      <div class="overlay"><h2>Friendship OS  </h2></div>
     </div>
 
   </div>
@@ -146,18 +156,33 @@
 
   <button class="back-btn" onclick="switchScreen('nostalgia')">← Back</button>
 </section>
-<section id="comic" class="screen">
-  <h1 class="title">Digital Comic</h1>
-
-  <div class="comic-container">
-    <img id="comicImage" src="">
+<!-- Constellation Map -->
+<section id="constellation" class="screen">
+  <h1 class="title">Our Stars ✨</h1>
+  <div class="constellation-date-bar">
+    <label>Pick a date</label>
+    <input type="date" id="constellationDate" value="2024-11-16">
+    <button onclick="renderConstellation()">Show sky</button>
   </div>
+  <canvas id="starCanvas"></canvas>
+  <div id="starTooltip" class="star-tooltip"></div>
+  <button class="back-btn" onclick="switchScreen('nostalgia')">← Back</button>
+</section>
 
-  <div class="comic-controls">
-    <button onclick="prevPage()">⬅ Prev</button>
-    <button onclick="nextPage()">Next ➡</button>
+<!-- Evidence Board -->
+<section id="corkboard" class="screen">
+  <h1 class="title">Evidence Board 📌</h1>
+  <div class="cork-board" id="corkBoard"></div>
+  <button class="back-btn" onclick="switchScreen('nostalgia')">← Back</button>
+</section>
+
+<!-- Friendship OS -->
+<section id="friendshipos" class="screen">
+  <h1 class="title">Friendship OS 💾</h1>
+  <div class="fos-desktop" id="fosDesktop">
+    <div class="fos-icons" id="fosIcons"></div>
+    <div id="fosWindowArea"></div>
   </div>
-
   <button class="back-btn" onclick="switchScreen('nostalgia')">← Back</button>
 </section>
   <section id="goodies" class="screen">
@@ -178,7 +203,7 @@
       </div>
 
       <div class="goodie-card"
-           onclick="openGoodie('https://digibouquet.vercel.app/bouquet/306248bd-8867-4987-b0fb-1c013761d0cf')">
+           onclick="openGoodie('https://digibouquet.vercel.app/bouquet/12c4b88a-e815-4517-a242-fd9734da134e')">
 
         <img src="assets/images/goodies/flowers.jpg">
 
@@ -199,7 +224,7 @@
       </div>
 
       <div class="goodie-card"
-           onclick="openGoodie('https://openwhenletters.app/c/cc4c1316-e4a3-4fd2-be2d-2fd19ff087c5/v/85492550be3eef5c8938051a3726537ff9b674007a0933e2a88e839762012a3d')">
+           onclick="openGoodie('https://openwhenletters.app/c/e54739d4-caa4-4516-a7b9-e405f87ece73/v/77536786af125c1d282b7e3f3bf2557a8900650763d1579aec0b5da36d4a774b')">
 
         <img src="assets/images/goodies/letters.jpg">
 
@@ -219,8 +244,8 @@
         Click to open.<br><br>
 
         1.Enter AMOU.<br>
-        2.Search “Ramalingapuram”.<br>
-        3.Select the third option.<br>
+        2.Search “Sri Krishna College of Engineering and Technology ”.<br>
+        3.go to the admin block.<br>
         4.Tap the pink circle 🗺️
       </div>
 
@@ -247,7 +272,7 @@
       </div>
 
       <div class="goodie-card"
-           onclick="openGoodie('https://open.spotify.com/playlist/7nZ7Qk2cAuTWhnvC88YvHW?si=Ay219Ab1SCmRMmBT0-kCUw&pi=as_wm533T2m1N')">
+           onclick="openGoodie('https://open.spotify.com/playlist/5CEA8beUAw3ikfAZTjeg5m?si=9rAP7pOeSjyAYRI4IqN8yg&pi=2ZUL4JkJS6-rY')">
 
         <img src="assets/images/goodies/music.jpg">
 
@@ -256,6 +281,20 @@
         </div>
       </div>
 
+    </div>
+
+    <!-- NASA -->
+    <div class="goodie-row">
+      <div class="floating-note left">
+        Click to see your name written in the stars — literally, by NASA 🚀
+      </div>
+      <div class="goodie-card"
+           onclick="openNasaGoodie()">
+        <img src="assets/images/goodies/map.jpg">
+        <div class="overlay">
+          <h2>Written in Stars 🌌</h2>
+        </div>
+      </div>
     </div>
 
   </div>
