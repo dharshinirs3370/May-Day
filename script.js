@@ -376,28 +376,28 @@ function renderConstellation() {
   const ctx = canvas.getContext("2d");
   canvas.width = Math.min(window.innerWidth - 32, 860);
   canvas.height = Math.min(window.innerHeight * 0.62, 480);
-
+ 
   const dateVal = document.getElementById("constellationDate").value || "2026-05-31";
   const seed = dateVal.replace(/-/g,"").split("").reduce((a,c)=>a+c.charCodeAt(0),0);
   const rng = (s=>()=>(s=s*16807%2147483647,((s-1)/2147483646)))(seed+1);
-
+ 
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.fillStyle = "#050510";
   ctx.fillRect(0,0,canvas.width,canvas.height);
-
+ 
   for(let i=0;i<200;i++){
     const x=rng()*canvas.width, y=rng()*canvas.height, r=rng()*1.2;
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
     ctx.fillStyle=`rgba(255,255,255,${0.15+rng()*0.35})`; ctx.fill();
   }
-
+ 
   const stars = starMemories.map((_,i) => ({
     x: 40 + rng()*(canvas.width-80),
     y: 40 + rng()*(canvas.height-80),
     r: 4 + rng()*3,
     ...starMemories[i]
   }));
-
+ 
   ctx.strokeStyle = "rgba(201,168,76,0.18)";
   ctx.lineWidth = 1;
   for(let i=0;i<stars.length-1;i++){
@@ -408,7 +408,7 @@ function renderConstellation() {
       ctx.stroke();
     }
   }
-
+ 
   stars.forEach(s => {
     const grd = ctx.createRadialGradient(s.x,s.y,0,s.x,s.y,s.r*4);
     grd.addColorStop(0,"rgba(201,168,76,0.5)");
@@ -421,43 +421,61 @@ function renderConstellation() {
     ctx.font="11px 'DM Sans',sans-serif";
     ctx.fillText(s.name, s.x+s.r+4, s.y+4);
   });
-
+ 
   canvas._stars = stars;
+window._constellationStars = stars;
+attachConstellationHover(canvas);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const canvas = document.getElementById("starCanvas");
+function attachConstellationHover(canvas) {
   const tip = document.getElementById("starTooltip");
-  canvas.addEventListener("mousemove", e => {
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX-rect.left, my = e.clientY-rect.top;
-    const hit = (canvas._stars||[]).find(s=>Math.hypot(mx-s.x,my-s.y)<s.r+10);
-    if(hit){
-      tip.textContent = hit.note;
-      tip.style.display="block";
-      tip.style.left=(e.clientX+12)+"px";
-      tip.style.top=(e.clientY-30)+"px";
-    } else { tip.style.display="none"; }
-  });
-  canvas.addEventListener("mouseleave",()=>{ tip.style.display="none"; });
-});
 
+  function handlePointer(clientX, clientY) {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    const mx = (clientX - rect.left) * scaleX;
+    const my = (clientY - rect.top) * scaleY;
+    const stars = window._constellationStars || [];
+    const hit = stars.find(s => Math.hypot(mx - s.x, my - s.y) < s.r + 18);
+    if (hit) {
+      tip.textContent = hit.note;
+      tip.style.display = "block";
+      tip.style.left = (clientX + 16) + "px";
+      tip.style.top = (clientY - 44) + "px";
+    } else {
+      tip.style.display = "none";
+    }
+  }
+
+  canvas.addEventListener("mousemove", e => handlePointer(e.clientX, e.clientY));
+  canvas.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+  canvas.addEventListener("touchmove", e => {
+    e.preventDefault();
+    const t = e.touches[0];
+    handlePointer(t.clientX, t.clientY);
+  }, { passive: false });
+  canvas.addEventListener("touchend", () => {
+    setTimeout(() => { tip.style.display = "none"; }, 1400);
+  });
+}
+ 
 /* ── EVIDENCE CORKBOARD ── */
 const corkItems = [
   { type:"sticky", color:"#f9e04b", text:"EXHIBIT A: The Arc 🎌\n'Baka.' — him, probably every day\n(yes we know what it means)" },
   { type:"sticky", color:"#ffc8dd", text:"SUSPECT: Kid. Kiddo. THE kid.\nYounger than me by 2 months.\nStill acts like it 😤" },
   { type:"sticky", color:"#b5ead7", text:"EVIDENCE: Watches anime 📺\nFirst mention: Classroom of the Elite\nSuspected fave: Tokyo Revengers (Mikey?? idk why but i feel it)" },
-  { type:"sticky", color:"#a0c4ff", text:"FILED UNDER: Weird guy always" },
+  { type:"sticky", color:"#a0c4ff", text:"FILED UNDER: Weird guyyyy" },
   { type:"photo", img:"assets/images/nostalgia/c1.jpeg", caption:"Exhibit C1 📸" },
   { type:"sticky", color:"#f7a65a", text:"CONFIRMED:\n✅ Hits the gym 💪\n✅ Does household chores\n✅ Failed the driving test 😭\nVerdict: ideal person (mostly)" },
   { type:"sticky", color:"#ffc8dd", text:"MUSIC TASTE:\n🎵 Tharame tharame\n🙏 likes Rudhra \n(appreciates the good stuff)" },
   { type:"photo", img:"assets/images/nostalgia/c2.jpeg", caption:"Exhibit C2 📸" },
   { type:"sticky", color:"#f9e04b", text:"PODCAST HOST: me 🎙️\nPodcast listener: him\nHe hears me yap. Every time.\nPatience level: insane" },
-  { type:"sticky", color:"#b5ead7", text:"FUN FACTS:\n😨 Afraid of heights (same tbh)\n💙 Likes Geto - JJK\n🖤 Looked cool in that black turtleneck\n👥 Has an Annoying-but-close cousin his age" },
+  { type:"sticky", color:"#b5ead7", text:"FUN FACTS:\n😨 Afraid of heights (same tbh)\n💙 Likes Geto - JJK\n🖤 Looked cool in that black turtleneck\n👥 Has a Annoying-but-close cousin his age" },
   { type:"sticky", color:"#a0c4ff", text:"TRAVEL COMPANION 🚌\nKeeps me company when I travel.\nActually very appreciated." },
-  { type:"sticky", color:"#f7a65a", text:"CORE VALUES:\n💛 Take care of parents\n💰 Wants to be Financially independent\n😰 Afraid of disappointing them\nVERDICT: the good ones™" },
+  { type:"sticky", color:"#f7a65a", text:"CORE VALUES:\n💛 Take care of parents\n💰WIshes to be Financially independent\n😰 Afraid of disappointing them\nVERDICT: the good ones" },
 ];
-
+ 
 function buildCorkboard() {
   const board = document.getElementById("corkBoard");
   board.innerHTML="";
@@ -480,7 +498,7 @@ function buildCorkboard() {
     el.appendChild(pin);
     board.appendChild(el);
   });
-
+ 
   setTimeout(()=>{
     const existing = board.querySelector(".cork-strings");
     if(existing) existing.remove();
@@ -506,7 +524,7 @@ function buildCorkboard() {
     board.insertBefore(svg,board.firstChild);
   },100);
 }
-
+ 
 /* ── FRIENDSHIP OS ── */
 const fosFiles = [
   { icon:"📁", label:"Us.folder", content:"<h3>Us.folder</h3><p>One ideathon win. Was gud working with you. Zero regrets.</p><p>Sept 2023 🐧</p>" },
@@ -515,7 +533,7 @@ const fosFiles = [
   { icon:"🎂", label:"birthday.bat", content:"<h3>birthday.bat</h3><pre>echo Happy Birthday!!!!\necho You are now 20\necho Still a kid though\npause</pre><p style='color:#FFD700'>C:\\> _ </p>" },
   { icon:"💛", label:"README.txt", content:"<h3>README.txt</h3><p>This OS was built by one person, for one person.</p><p>No install required. Already running in your mind.</p><p>Version: forever.1</p>" },
 ];
-
+ 
 function buildFriendshipOS() {
   const iconsEl = document.getElementById("fosIcons");
   iconsEl.innerHTML="";
@@ -531,7 +549,7 @@ function buildFriendshipOS() {
     iconsEl.appendChild(ic);
   });
 }
-
+ 
 function openFosFile(i) {
   const area = document.getElementById("fosWindowArea");
   const existing = area.querySelector(".fos-window");
@@ -547,12 +565,12 @@ function openFosFile(i) {
   `;
   area.appendChild(win);
 }
-
+ 
 /* ── NASA GOODIE ── */
 function openNasaGoodie() {
   window.open("https://science.nasa.gov/specials/your-name-in-landsat/?img1=a_1&img2=h_0&img3=i_1&img4=l_1", "_blank");
 }
-
+ 
 const carouselImages = [
   "assets/images/nostalgia/c1.jpeg",
   "assets/images/nostalgia/c2.jpeg",
@@ -561,7 +579,7 @@ const carouselImages = [
   "assets/images/nostalgia/c5.jpeg",
   "assets/images/nostalgia/c6.jpeg"
 ];
-
+ 
 function startCarousel() {
   const container = document.getElementById("carousel3d");
   container.innerHTML = "";
@@ -575,7 +593,7 @@ function startCarousel() {
     container.appendChild(img);
   });
 }
-
+ 
 function openGoodie(link) {
   window.open(link, "_blank");
 }

@@ -1533,3 +1533,23 @@ button,
   filter: brightness(1.2) drop-shadow(0 0 8px rgba(229,9,20,0.5));
   z-index: 2;
 }
+
+/* =============================================
+   GOODIES — CENTER ALL ROWS
+============================================= */
+.goodie-row,
+.goodie-row.reverse {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.floating-note {
+  max-width: min(400px, 88vw);
+}
+
+/* ── CONSTELLATION TOOLTIP FIX ── */
+.star-tooltip {
+  z-index: 99999 !important;
+  pointer-events: none;
+}

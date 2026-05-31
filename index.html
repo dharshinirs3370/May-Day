@@ -165,9 +165,11 @@
     <button onclick="renderConstellation()">Show sky</button>
   </div>
   <canvas id="starCanvas"></canvas>
-  <div id="starTooltip" class="star-tooltip"></div>
   <button class="back-btn" onclick="switchScreen('nostalgia')">← Back</button>
 </section>
+
+<!-- Tooltip lives on body so position:fixed isn't broken by parent transform -->
+<div id="starTooltip" class="star-tooltip"></div>
 
 <!-- Evidence Board -->
 <section id="corkboard" class="screen">
