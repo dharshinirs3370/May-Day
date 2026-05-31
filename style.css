@@ -1369,3 +1369,167 @@ button,
   .fos-icon-img { font-size: 1.8rem; }
   #starCanvas { max-height: 55vw; }
 }
+
+/* =============================================
+   NETFLIX UPGRADE PATCH
+============================================= */
+
+/* Richer background — vignette on every screen */
+.screen {
+  background-attachment: fixed;
+}
+.screen::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+.screen > * { position: relative; z-index: 1; }
+
+/* Titles — red underline shimmer animation */
+.title::after {
+  width: 0;
+  animation: titleLine 0.7s 0.3s cubic-bezier(0.22,1,0.36,1) forwards;
+}
+@keyframes titleLine {
+  to { width: 52px; }
+}
+
+/* Cards — deeper shadow + red edge glow on hover */
+.game-card,
+.nostalgia-card,
+.goodie-card {
+  box-shadow: 0 8px 32px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.game-card:hover,
+.nostalgia-card:hover,
+.goodie-card:hover {
+  box-shadow:
+    0 28px 70px rgba(0,0,0,0.9),
+    0 0 0 1px rgba(229,9,20,0.45),
+    0 0 40px rgba(229,9,20,0.2);
+}
+
+/* Card image — desaturated by default, vivid on hover */
+.game-card img,
+.nostalgia-card img,
+.goodie-card img {
+  filter: brightness(0.65) saturate(0.5);
+  transition: filter 0.45s ease, transform 0.5s ease;
+}
+.game-card:hover img,
+.nostalgia-card:hover img,
+.goodie-card:hover img {
+  filter: brightness(0.95) saturate(1.15);
+}
+
+/* Overlay — red tint bleeds in on hover */
+.game-card:hover .overlay,
+.nostalgia-card:hover .overlay,
+.goodie-card:hover .overlay {
+  background: linear-gradient(to top,
+    rgba(100,0,0,0.85) 0%,
+    rgba(40,0,0,0.4) 50%,
+    transparent 100%);
+}
+
+/* Quiz panel — stronger glass */
+.quiz-container {
+  background: rgba(10,10,10,0.92);
+  border-color: rgba(229,9,20,0.2);
+  box-shadow:
+    0 40px 100px rgba(0,0,0,0.9),
+    0 0 0 1px rgba(229,9,20,0.1),
+    inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+/* Option buttons — red left border on hover */
+.options button {
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+.options button:hover {
+  border-left-color: var(--red);
+  padding-left: 20px;
+  background: rgba(229,9,20,0.08);
+  color: var(--text);
+}
+.options button.selected {
+  border-left-color: var(--red);
+}
+
+/* Meme images — staggered pop-in */
+#leftMemes img:nth-child(1)  { animation-delay: 0s; }
+#leftMemes img:nth-child(2)  { animation-delay: 0.12s; }
+#rightMemes img:nth-child(1) { animation-delay: 0.06s; }
+#rightMemes img:nth-child(2) { animation-delay: 0.18s; }
+
+#leftMemes img,
+#rightMemes img {
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  max-width: 160px;
+  height: auto;
+}
+
+/* Profiles — gold shimmer ring on hover */
+.profile-card:hover img {
+  border-color: var(--gold);
+  box-shadow:
+    0 0 0 3px rgba(201,168,76,0.2),
+    0 0 40px rgba(201,168,76,0.25),
+    var(--shadow-card);
+}
+
+/* Back button — cleaner */
+.back-btn {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.1);
+  letter-spacing: 0.15em;
+}
+.back-btn:hover {
+  background: rgba(229,9,20,0.12);
+  border-color: rgba(229,9,20,0.4);
+  color: var(--text);
+  box-shadow: 0 0 20px rgba(229,9,20,0.15);
+}
+
+/* Floating notes — gold tint */
+.floating-note {
+  border-color: rgba(201,168,76,0.15);
+  background: rgba(201,168,76,0.04);
+  color: var(--text-mid);
+}
+
+/* Goodies wrapper — more breathing room */
+.goodies-wrapper { gap: 72px; }
+
+/* Intro logo — bigger glow */
+.logo {
+  text-shadow:
+    0 0 80px rgba(229,9,20,0.8),
+    0 0 160px rgba(229,9,20,0.4),
+    0 0 4px rgba(255,255,255,0.3);
+}
+
+/* Nostalgia screen — warmer bg */
+#nostalgia {
+  background:
+    radial-gradient(ellipse 100% 50% at 50% 100%, rgba(201,168,76,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 30% at 50% 0%, rgba(229,9,20,0.05) 0%, transparent 50%),
+    var(--bg);
+}
+
+/* Memory cards — stronger flip shadow */
+.card-back {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.7), 0 0 0 1px rgba(229,9,20,0.2);
+}
+
+/* Jigsaw pieces — red highlight on hover */
+.piece:hover {
+  filter: brightness(1.2) drop-shadow(0 0 8px rgba(229,9,20,0.5));
+  z-index: 2;
+}

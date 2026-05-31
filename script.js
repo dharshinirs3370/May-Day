@@ -323,14 +323,18 @@ function showMemes(isCorrect) {
   left.innerHTML = "";
   right.innerHTML = "";
   const folder = isCorrect ? "correct" : "wrong";
-  const rand1 = Math.floor(Math.random() * 6) + 1;
-  const rand2 = Math.floor(Math.random() * 6) + 1;
-  const img1 = document.createElement("img");
-  img1.src = `assets/images/memes/${folder}/${folder}${rand1}.jpeg`;
-  const img2 = document.createElement("img");
-  img2.src = `assets/images/memes/${folder}/${folder}${rand2}.jpeg`;
-  left.appendChild(img1);
-  right.appendChild(img2);
+  const pool = [1,2,3,4,5,6].sort(() => Math.random() - 0.5);
+  const [r1, r2, r3, r4] = pool;
+  [r1, r2].forEach(n => {
+    const img = document.createElement("img");
+    img.src = `assets/images/memes/${folder}/${folder}${n}.jpeg`;
+    left.appendChild(img);
+  });
+  [r3, r4].forEach(n => {
+    const img = document.createElement("img");
+    img.src = `assets/images/memes/${folder}/${folder}${n}.jpeg`;
+    right.appendChild(img);
+  });
 }
 
 function openNostalgia(type) {
@@ -364,7 +368,7 @@ const starMemories = [
   { name: "Bouquet 🌸", note: "Digital flowers for ya" },
   { name: "The letters ✉️", note: "Open when you need them most" },
   { name: "Always here ⭐", note: "No matter what, always" },
-  { name: "Gayathreeee 💛", note: "That's me, your podcast host lol" }
+  { name: "Gayathreeee 💛", note: "lol" }
 ];
 
 function renderConstellation() {
